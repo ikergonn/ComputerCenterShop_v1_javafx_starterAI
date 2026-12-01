@@ -144,7 +144,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Decisió aplicada: **[He decidit utilitzar una sentència DELETE amb PreparedStatement per eliminar els productes segons el seu nom. Si el producte té moviments a inventory_history, la clau forana no deixa esborrar-lo: no faig esborrat en cascada ni esborrat lògic, sinó que capturo l'excepció i mostro un missatge que explica el motiu.]**
 - Canvis fets: **[He modificat el mètode deleteProduct() de la classe ProductDaoImplJDBC perquè elimini productes, retorni les files afectades i mostri un missatge d'error quan el producte té historial associat. He afegit l'import de SQLIntegrityConstraintViolationException.]**
 - Prova realitzada: **[Hem executat el projecte i hem eliminat el producte Teclat mecanic (Files eliminades: 1). També hem intentat eliminar el SSD 1TB i hem comprovat que no es pot eliminar perquè té historial associat. Finalment hem comprovat que si el producte no existeix (Monitor 4K) retorna 0 files eliminades. Abans i després hem consultat la base de dades amb la consola d'H2.]**
-- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/6#issuecomment-7196718225]** · captures i explicació pas a pas a [evidencies/issue-06](evidencies/issue-06/README.md)
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/6#issuecomment-7196718225]**
 - *Commit* o *pull request*: **[[21a420f](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/21a420f) · issue 6 cerrada]**
 - Explicació individual: **[He utilitzat PreparedStatement per eliminar un producte pel seu nom i executeUpdate() per retornar les files eliminades. També he gestionat l'error dels productes que tenen historial associat.]**
 - Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem sobre l'eliminació de productes i la gestió dels errors.]**
@@ -157,7 +157,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Decisió aplicada: **[He decidit fer un SELECT ordenat per id amb Statement per a l'inventari, un SELECT amb PreparedStatement per a la cerca per nom, i un mètode privat mapProduct() que converteix cada fila en un objecte Product. Així el ResultSet no surt mai de la capa DAO: fora només arriben objectes Product.]**
 - Canvis fets: **[He modificat getInventory(), findProductByName() i mapProduct() de la classe ProductDaoImplJDBC i he importat Amount. Statement, PreparedStatement i ResultSet es tanquen amb try-with-resources.]**
 - Prova realitzada: **[Hem executat el projecte amb mvn clean javafx:run i, en connectar, la taula mostra l'inventari de la base de dades (SSD 1TB i RAM 32GB). Després hem inserit Teclat mecanic des de la UI i la taula s'ha refrescat amb el producte nou (id 4). Hem comprovat amb la consola d'H2 que la taula products té les mateixes files. findProductByName retorna el producte quan existeix i null quan no.]**
-- Evidència: **captures i explicació pas a pas a [evidencies/issue-07](evidencies/issue-07/README.md)**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/7]**
 - *Commit* o *pull request*: **[[fdac6f9](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/fdac6f9) · issue 7 cerrada]**
 - Explicació individual: **[He recorregut el ResultSet amb while (resultSet.next()) i per a cada fila he cridat mapProduct(), que llegeix les columnes name, wholesaler_price, available, stock i id i crea el Product. A findProductByName() faig servir if (resultSet.next()) perquè només esperem una fila, i retorno null si no n'hi ha cap.]**
 - Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code per implementar els mètodes, executar la prova i fer les captures. Hem revisat el codi i el resultat a la nostra aplicació.]**
@@ -169,8 +169,8 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | --- | --- | --- | --- |
 | Arrencada del projecte | **[completeu]** | **[completeu]** | **[enllaç]** |
 | Operació de modificació | **[completeu]** | **[completeu]** | **[enllaç]** |
-| Consulta de dades | **Base de dades amb SSD 1TB i RAM 32GB; connectar a la UI i inserir Teclat mecanic (ISSUE-07)** | **La taula JavaFX mostra els productes de la BD i, després d'inserir, apareix Teclat mecanic amb id 4. La consola d'H2 mostra les mateixes files.** | **[captures 4-6](evidencies/issue-07/README.md)** |
-| Cas d'error controlat | **SSD 1TB amb un moviment a inventory_history; eliminar-lo des de la UI (ISSUE-06)** | **No s'elimina i es mostra: "No es pot eliminar 'SSD 1TB': te moviments a inventory_history (clau forana product_id)..."** | **[captura 4](evidencies/issue-06/4_app_error_historial.jpg)** |
+| Consulta de dades | **Base de dades amb SSD 1TB i RAM 32GB; connectar a la UI i inserir Teclat mecanic (ISSUE-07)** | **La taula JavaFX mostra els productes de la BD i, després d'inserir, apareix Teclat mecanic amb id 4. La consola d'H2 mostra les mateixes files.** | **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/7]** |
+| Cas d'error controlat | **SSD 1TB amb un moviment a inventory_history; eliminar-lo des de la UI (ISSUE-06)** | **No s'elimina i es mostra: "No es pot eliminar 'SSD 1TB': te moviments a inventory_history (clau forana product_id)..."** | **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/6#issuecomment-7196718225]** |
 | Operació agrupada o transacció | **[completeu]** | **[completeu]** | **[enllaç]** |
 
 ## Decisions i dubtes de l'equip
