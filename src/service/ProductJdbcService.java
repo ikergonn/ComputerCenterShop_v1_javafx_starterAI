@@ -18,7 +18,13 @@ public class ProductJdbcService implements AutoCloseable {
 	ProductJdbcService(ProductDao productDao) throws SQLException {
 		this.productDao = productDao;
 		this.productDao.connect();
-		this.productDao.initSchema();
+		try {
+			this.productDao.initSchema();
+		} catch (SQLException e) {
+			// RA2-ISSUE-08: si l'esquema falla, el servei no es crea i ningu cridaria close().
+			this.productDao.disconnect();
+			throw e;
+		}
 	}
 
 	public void initializeSchema() throws SQLException {

@@ -33,8 +33,13 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public void disconnect() throws SQLException {
-		if (conn != null && !conn.isClosed()) {
-			conn.close();
+		// RA2-ISSUE-08: tancar la connexio una sola vegada i deixar-la a null.
+		try {
+			if (conn != null && !conn.isClosed()) {
+				conn.close();
+			}
+		} finally {
+			conn = null;
 		}
 	}
 

@@ -54,7 +54,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M3 · Robustesa JDBC
 
-- [ ] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
+- [x] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
 - [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
@@ -161,6 +161,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **[[fdac6f9](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/fdac6f9) · issue 7 cerrada]**
 - Explicació individual: **[He recorregut el ResultSet amb while (resultSet.next()) i per a cada fila he cridat mapProduct(), que llegeix les columnes name, wholesaler_price, available, stock i id i crea el Product. A findProductByName() faig servir if (resultSet.next()) perquè només esperem una fila, i retorno null si no n'hi ha cap.]**
 - Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport: ens ha ajudat amb el codi dels mètodes i a verificar-lo amb una prova. Nosaltres hem revisat i entès cada línia, i hem comprovat el resultat a la nostra aplicació i a la base de dades.]**
+
+### RA2-ISSUE-08 · [Tancament de recursos JDBC]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Iker]**
+- Problema inicial: **[Calia comprovar que tots els mètodes del DAO tanquen les sentències i els ResultSet, i que la connexió es tanca quan acaba el servei.]**
+- Decisió aplicada: **[He revisat els mètodes fets de la ISSUE-03 a la ISSUE-07 i tots creen Statement, PreparedStatement i ResultSet dins d'un try-with-resources. He trobat un cas on la connexió es podia quedar oberta: si initSchema() fallava dins del constructor de ProductJdbcService, el servei no es creava i ningú cridava close().]**
+- Canvis fets: **[A ProductJdbcService, si initSchema() falla es crida disconnect() abans de llançar l'error. A disconnect() he afegit un finally que deixa conn a null, així es pot cridar dues vegades sense problemes. registerStockChange (ISSUE-09) i evaluateStockAlertWithProcedure (ISSUE-10) encara no estan fets: s'hauran de fer amb el mateix patró.]**
+- Prova realitzada: **[Hem provat el cicle de vida del servei: després de close() el DAO ja no té connexió, cridar disconnect() dues vegades no dona error i, si initSchema() falla, la connexió es tanca igualment. També hem comprovat que en tancar la finestra de ComputerCenterShop la base de dades H2 queda alliberada i la podem obrir des de la consola.]**
+- Evidència: **[nota amb els mètodes revisats i el patró de tancament]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[Amb try-with-resources, Java tanca automàticament els recursos en ordre invers quan surt del bloc, encara que hi hagi una excepció. Cap mètode retorna un ResultSet: es converteix a Product dins del DAO amb mapProduct(). La connexió es tanca a ProductJdbcService.close(), que crida l'aplicació JavaFX al mètode stop(), i a la demo dins del finally.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport per revisar els mètodes i detectar el cas de la connexió oberta. Nosaltres hem revisat els canvis i hem comprovat el resultat.]**
 
 ## Proves que hem de poder repetir
 
