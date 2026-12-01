@@ -41,16 +41,16 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M1 · Base JDBC operativa
 
-- [ ] [RA2-ISSUE-01 · Preparar el projecte JDBC](issues/RA2-ISSUE-01-preparar-projecte-jdbc.md)
-- [ ] [RA2-ISSUE-02 · Connector, URL i connexió](issues/RA2-ISSUE-02-revisar-connector-url-connexio.md)
-- [ ] [RA2-ISSUE-03 · Estructura relacional](issues/RA2-ISSUE-03-crear-estructura-relacional.md)
+- [x] [RA2-ISSUE-01 · Preparar el projecte JDBC](issues/RA2-ISSUE-01-preparar-projecte-jdbc.md)
+- [x] [RA2-ISSUE-02 · Connector, URL i connexió](issues/RA2-ISSUE-02-revisar-connector-url-connexio.md)
+- [x] [RA2-ISSUE-03 · Estructura relacional](issues/RA2-ISSUE-03-crear-estructura-relacional.md)
 
 ### M2 · Operacions relacionals principals
 
-- [ ] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
-- [ ] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
-- [ ] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
-- [ ] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
+- [x] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
+- [x] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
+- [x] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
+- [x] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustesa JDBC
 
@@ -68,34 +68,116 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres paraules i enllaceu només proves i *commits* del vostre repositori.
 
-### RA2-ISSUE-XX · [títol de l'*issue*]
+### RA2-ISSUE-01 · [títol de l'*issue*]
 
-- Estat: **pendent | en curs | comprovat**
-- Persona que l'ha iniciat: **[nom]**
-- Problema inicial: **[què no funcionava o què faltava]**
-- Decisió aplicada: **[què heu decidit fer i per què]**
-- Canvis fets: **[fitxers o parts del projecte modificades]**
-- Prova realitzada: **[cas que heu provat i resultat observat]**
-- Evidència: **[enllaç a captura, registre, vídeo breu o apartat del repositori]**
+- Estat: comprovat**
+- Persona que l'ha iniciat: **[Iker]**
+- Problema inicial: **[Calia comprovar que el projecte estigués preparat per treballar amb JDBC i H2.]**
+- Decisió aplicada: **[He decidit revisar la configuració del projecte abans de començar a implementar la connexió.]**
+- Canvis fets: **[He revisat el fitxer pom.xml i la classe ProductDaoImplJDBC y ha sigut necessari modificar el codi.]**
+- Prova realitzada: **[Hem executat el projecte i hem comprovat que s'obre correctament la pantalla inicial.]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/1#issuecomment-7014236235]**
 - *Commit* o *pull request*: **[enllaç o identificador]**
-- Explicació individual: **[què pot explicar cada integrant sobre aquesta tasca]**
-- Ús d'IA, si n'hi ha hagut: **[consulta feta, ajuda rebuda i comprovació pròpia]**
+- Explicació individual: **[He revisat el pom.xml per comprovar que hi havia la dependència H2 i els TODOs de les següents issues.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no entendiem i tambe en algun problema que ens ha surtit al executar eclipse que no te res a veure amb els exercicis.]**### RA2-ISSUE-XX · [títol de l'*issue*]
+
+
+
+### RA2-ISSUE-02 · [ Implementar connector, URL i connexio*]
+
+- Estat: comprovat**
+- Persona que l'ha iniciat: **[Andy]**
+- Problema inicial: **[El mètode connect() estava incomplet i no permetia connectar amb la base de dades H2.]**
+- Decisió aplicada: **[He decidit utilitzar DriverManager.getConnection per poder fer la connexió amb la base de dades.]**
+- Canvis fets: **[He modificat el mètode connect() de la classe ProductDaoImplJDBC, he mantingut les propietats de sistema i he guardat la connexió a la variable conn.	]**
+- Prova realitzada: **[Hem executat el projecte i hem comprovat que ja no surt l'error de la Issue 02 i que ara surt el de la Issue 03.]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/2#issuecomment-7106587529]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He utilitzat DriverManager.getConnection amb la URL, l'usuari i la contrasenya per poder connectar amb H2.]**
+- Ús d'IA, si n'hi ha hagut: **[He utilizat la IA per algun dubte que no acababa de entendre.]**
+
+
+### RA2-ISSUE-03 · [Implementar estructura relacional]
+
+- Estat: comprovat**
+- Persona que l'ha iniciat: **[Andy	]**
+- Problema inicial: **[El mètode initSchema() estava incomplet i no es creaven les taules de la base de dades.]**
+- Decisió aplicada: **[He decidit utilitzar Statement amb try-with-resources per crear les taules i tancar els recursos automàticament.]**
+- Canvis fets: **[He modificat el mètode initSchema() de la classe ProductDaoImplJDBC, he creat les taules products i inventory_history amb la clau forana, he creat l'alias STOCK_ALERT_LIMIT i he afegit tres productes inicials.]**
+- Prova realitzada: **[Hem executat el projecte i hem comprovat que les dues taules es creen correctament, que l'alerta d'estoc funciona i que els productes no es dupliquen. Ara podem accedir a l'inventari però encara surt l'error de la Issue 07.]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/3#issuecomment-7140245243]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He utilitzat Statement per executar les consultes SQL, crear les taules i afegir els tres productes inicials només si la taula està buida.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem sobre les consultes SQL]**
+
+### RA2-ISSUE-04 · [Implementar insercio amb PreparedStatement]
+
+- Estat: comprovat**
+- Persona que l'ha iniciat: **[Iker]**
+- Problema inicial: **[El mètode insertProduct() estava incomplet i no permetia afegir productes a la base de dades.]**
+- Decisió aplicada: **[He decidit utilitzar PreparedStatement per inserir productes amb una consulta SQL parametritzada.]**
+- Canvis fets: **[He modificat el mètode insertProduct() de la classe ProductDaoImplJDBC, he importat PreparedStatement i he assignat els paràmetres del nom, preu, disponibilitat i estoc.]**
+- Prova realitzada: **[Hem revisat el codi per comprovar que la consulta està parametritzada i que executeUpdate() retorna les files afectades. Falta documentar la prova d'inserció.]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/4#issuecomment-7140917564]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He utilitzat PreparedStatement per afegir productes a la base de dades i executeUpdate() per retornar les files afectades.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem sobre PreparedStatement]**
+
+### RA2-ISSUE-05 · [Implementar actualitzacio d'estoc]
+
+- Estat: comprovat**
+- Persona que l'ha iniciat: **[Andy]**
+- Problema inicial: **[El mètode updateStock() estava incomplet i no permetia modificar l'estoc ni la disponibilitat dels productes.]**
+- Decisió aplicada: **[He decidit utilitzar una sentència UPDATE amb PreparedStatement per modificar l'estoc del producte segons el seu nom.]**
+- Canvis fets: **[He modificat el mètode updateStock() de la classe ProductDaoImplJDBC perquè actualitzi l'estoc i la disponibilitat del producte i retorni les files afectades.]**
+- Prova realitzada: **[Hem executat el projecte i hem canviat l'estoc del Monitor samsung de 10 a 20 unitats. Després hem posat l'estoc a 0 i hem comprovat des de la base de dades que el camp available passa a FALSE.]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/5#issuecomment-7196371615]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He utilitzat PreparedStatement per actualitzar l'estoc i he fet que el producte estigui disponible quan l'estoc és superior a zero i que deixi d'estar disponible quan és zero.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem]**
+
+### RA2-ISSUE-06· [Implementar eliminacio de productes]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Iker]**
+- Problema inicial: **[El mètode deleteProduct() estava incomplet i no permetia eliminar productes de la base de dades.]**
+- Decisió aplicada: **[He decidit utilitzar una sentència DELETE amb PreparedStatement per eliminar els productes segons el seu nom. Si el producte té moviments a inventory_history, la clau forana no deixa esborrar-lo: no faig esborrat en cascada ni esborrat lògic, sinó que capturo l'excepció i mostro un missatge que explica el motiu.]**
+- Canvis fets: **[He modificat el mètode deleteProduct() de la classe ProductDaoImplJDBC perquè elimini productes, retorni les files afectades i mostri un missatge d'error quan el producte té historial associat. He afegit l'import de SQLIntegrityConstraintViolationException.]**
+- Prova realitzada: **[Hem executat el projecte i hem eliminat el producte Teclat mecanic (Files eliminades: 1). També hem intentat eliminar el SSD 1TB i hem comprovat que no es pot eliminar perquè té historial associat. Finalment hem comprovat que si el producte no existeix (Monitor 4K) retorna 0 files eliminades. Abans i després hem consultat la base de dades amb la consola d'H2.]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/6#issuecomment-7196718225]** · captures i explicació pas a pas a [evidencies/issue-06](evidencies/issue-06/README.md)
+- *Commit* o *pull request*: **[[21a420f](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/21a420f) · issue 6 cerrada]**
+- Explicació individual: **[He utilitzat PreparedStatement per eliminar un producte pel seu nom i executeUpdate() per retornar les files eliminades. També he gestionat l'error dels productes que tenen historial associat.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem sobre l'eliminació de productes i la gestió dels errors.]**
+
+### RA2-ISSUE-07 · [Implementar consulta d'inventari i recorregut de ResultSet]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Iker]**
+- Problema inicial: **[Els mètodes getInventory(), findProductByName() i mapProduct() estaven incomplets. La taula JavaFX sortia buida i es mostrava l'error "RA2-ISSUE-07 pendent".]**
+- Decisió aplicada: **[He decidit fer un SELECT ordenat per id amb Statement per a l'inventari, un SELECT amb PreparedStatement per a la cerca per nom, i un mètode privat mapProduct() que converteix cada fila en un objecte Product. Així el ResultSet no surt mai de la capa DAO: fora només arriben objectes Product.]**
+- Canvis fets: **[He modificat getInventory(), findProductByName() i mapProduct() de la classe ProductDaoImplJDBC i he importat Amount. Statement, PreparedStatement i ResultSet es tanquen amb try-with-resources.]**
+- Prova realitzada: **[Hem executat el projecte amb mvn clean javafx:run i, en connectar, la taula mostra l'inventari de la base de dades (SSD 1TB i RAM 32GB). Després hem inserit Teclat mecanic des de la UI i la taula s'ha refrescat amb el producte nou (id 4). Hem comprovat amb la consola d'H2 que la taula products té les mateixes files. findProductByName retorna el producte quan existeix i null quan no.]**
+- Evidència: **captures i explicació pas a pas a [evidencies/issue-07](evidencies/issue-07/README.md)**
+- *Commit* o *pull request*: **[issue 7 cerrada]**
+- Explicació individual: **[He recorregut el ResultSet amb while (resultSet.next()) i per a cada fila he cridat mapProduct(), que llegeix les columnes name, wholesaler_price, available, stock i id i crea el Product. A findProductByName() faig servir if (resultSet.next()) perquè només esperem una fila, i retorno null si no n'hi ha cap.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code per implementar els mètodes, executar la prova i fer les captures. Hem revisat el codi i el resultat a la nostra aplicació.]**
 
 ## Proves que hem de poder repetir
+
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
 | --- | --- | --- | --- |
 | Arrencada del projecte | **[completeu]** | **[completeu]** | **[enllaç]** |
 | Operació de modificació | **[completeu]** | **[completeu]** | **[enllaç]** |
-| Consulta de dades | **[completeu]** | **[completeu]** | **[enllaç]** |
-| Cas d'error controlat | **[completeu]** | **[completeu]** | **[enllaç]** |
+| Consulta de dades | **Base de dades amb SSD 1TB i RAM 32GB; connectar a la UI i inserir Teclat mecanic (ISSUE-07)** | **La taula JavaFX mostra els productes de la BD i, després d'inserir, apareix Teclat mecanic amb id 4. La consola d'H2 mostra les mateixes files.** | **[captures 4-6](evidencies/issue-07/README.md)** |
+| Cas d'error controlat | **SSD 1TB amb un moviment a inventory_history; eliminar-lo des de la UI (ISSUE-06)** | **No s'elimina i es mostra: "No es pot eliminar 'SSD 1TB': te moviments a inventory_history (clau forana product_id)..."** | **[captura 4](evidencies/issue-06/4_app_error_historial.jpg)** |
 | Operació agrupada o transacció | **[completeu]** | **[completeu]** | **[enllaç]** |
 
 ## Decisions i dubtes de l'equip
 
 | Data | *Issue* | Decisió o dubte | Com s'ha resolt | Referència |
 | --- | --- | --- | --- | --- |
-| **[AAAA-MM-DD]** | **[RA2-ISSUE-XX]** | **[completeu]** | **[completeu]** | **[enllaç]** |
+| **2026-11-26** | **RA2-ISSUE-06** | **Què fem si el producte que volem eliminar té historial a inventory_history?** | **Mantenim la clau forana i no fem esborrat en cascada ni lògic: capturem SQLIntegrityConstraintViolationException i llancem un SQLException amb un missatge que explica el motiu.** | **[21a420f](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/21a420f)** |
 
 ## Ús responsable d'IA
 
