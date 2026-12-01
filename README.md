@@ -170,8 +170,23 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Decisió aplicada: **[He revisat els mètodes fets de la ISSUE-03 a la ISSUE-07 i tots creen Statement, PreparedStatement i ResultSet dins d'un try-with-resources. He trobat un cas on la connexió es podia quedar oberta: si initSchema() fallava dins del constructor de ProductJdbcService, el servei no es creava i ningú cridava close().]**
 - Canvis fets: **[A ProductJdbcService, si initSchema() falla es crida disconnect() abans de llançar l'error. A disconnect() he afegit un finally que deixa conn a null, així es pot cridar dues vegades sense problemes. registerStockChange (ISSUE-09) i evaluateStockAlertWithProcedure (ISSUE-10) encara no estan fets: s'hauran de fer amb el mateix patró.]**
 - Prova realitzada: **[Hem provat el cicle de vida del servei: després de close() el DAO ja no té connexió, cridar disconnect() dues vegades no dona error i, si initSchema() falla, la connexió es tanca igualment. També hem comprovat que en tancar la finestra de ComputerCenterShop la base de dades H2 queda alliberada i la podem obrir des de la consola.]**
-- Evidència: **[nota amb els mètodes revisats i el patró de tancament]**
-- *Commit* o *pull request*: **[enllaç o identificador]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/8]** · nota de revisió:
+
+  | Issue | Mètode | Recursos | Patró de tancament |
+  | --- | --- | --- | --- |
+  | 03 | `initSchema()` | `Statement` + `ResultSet` (COUNT) | try-with-resources niats |
+  | 04 | `insertProduct()` | `PreparedStatement` | try-with-resources |
+  | 05 | `updateStock()` | `PreparedStatement` | try-with-resources |
+  | 06 | `deleteProduct()` | `PreparedStatement` | try-with-resources |
+  | 07 | `getInventory()` | `Statement` + `ResultSet` | un sol try-with-resources amb els dos |
+  | 07 | `findProductByName()` | `PreparedStatement` + `ResultSet` | try-with-resources niats |
+  | 07 | `mapProduct()` | rep el `ResultSet`, no el crea | el tanca qui el crida |
+  | 08 | `disconnect()` | `Connection` | `close()` + `finally` amb `conn = null` |
+  | — | `ProductJdbcService` | connexió del DAO | `close()` des de `stop()` de JavaFX; `disconnect()` si falla el constructor |
+  | 09 i 10 | `registerStockChange()`, `evaluateStockAlertWithProcedure()` | encara no fets | s'hauran de fer amb el mateix patró |
+
+  Cap `ResultSet`, `Statement` ni `Connection` surt del DAO cap al servei, la UI o la demo.
+- *Commit* o *pull request*: **[[8948a01](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/8948a01) · issue 8 cerrada]**
 - Explicació individual: **[Amb try-with-resources, Java tanca automàticament els recursos en ordre invers quan surt del bloc, encara que hi hagi una excepció. Cap mètode retorna un ResultSet: es converteix a Product dins del DAO amb mapProduct(). La connexió es tanca a ProductJdbcService.close(), que crida l'aplicació JavaFX al mètode stop(), i a la demo dins del finally.]**
 - Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport per revisar els mètodes i detectar el cas de la connexió oberta. Nosaltres hem revisat els canvis i hem comprovat el resultat.]**
 
