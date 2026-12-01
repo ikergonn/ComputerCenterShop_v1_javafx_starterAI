@@ -158,7 +158,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Canvis fets: **[He modificat getInventory(), findProductByName() i mapProduct() de la classe ProductDaoImplJDBC i he importat Amount. Statement, PreparedStatement i ResultSet es tanquen amb try-with-resources.]**
 - Prova realitzada: **[Hem executat el projecte amb mvn clean javafx:run i, en connectar, la taula mostra l'inventari de la base de dades (SSD 1TB i RAM 32GB). Després hem inserit Teclat mecanic des de la UI i la taula s'ha refrescat amb el producte nou (id 4). Hem comprovat amb la consola d'H2 que la taula products té les mateixes files. findProductByName retorna el producte quan existeix i null quan no.]**
 - Evidència: **captures i explicació pas a pas a [evidencies/issue-07](evidencies/issue-07/README.md)**
-- *Commit* o *pull request*: **[issue 7 cerrada]**
+- *Commit* o *pull request*: **[[fdac6f9](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/fdac6f9) · issue 7 cerrada]**
 - Explicació individual: **[He recorregut el ResultSet amb while (resultSet.next()) i per a cada fila he cridat mapProduct(), que llegeix les columnes name, wholesaler_price, available, stock i id i crea el Product. A findProductByName() faig servir if (resultSet.next()) perquè només esperem una fila, i retorno null si no n'hi ha cap.]**
 - Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code per implementar els mètodes, executar la prova i fer les captures. Hem revisat el codi i el resultat a la nostra aplicació.]**
 
