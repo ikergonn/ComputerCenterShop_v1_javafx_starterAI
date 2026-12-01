@@ -160,7 +160,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/7]**
 - *Commit* o *pull request*: **[[fdac6f9](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/fdac6f9) · issue 7 cerrada]**
 - Explicació individual: **[He recorregut el ResultSet amb while (resultSet.next()) i per a cada fila he cridat mapProduct(), que llegeix les columnes name, wholesaler_price, available, stock i id i crea el Product. A findProductByName() faig servir if (resultSet.next()) perquè només esperem una fila, i retorno null si no n'hi ha cap.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code per implementar els mètodes, executar la prova i fer les captures. Hem revisat el codi i el resultat a la nostra aplicació.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport: ens ha ajudat amb el codi dels mètodes i a verificar-lo amb una prova. Nosaltres hem revisat i entès cada línia, i hem comprovat el resultat a la nostra aplicació i a la base de dades.]**
 
 ## Proves que hem de poder repetir
 
