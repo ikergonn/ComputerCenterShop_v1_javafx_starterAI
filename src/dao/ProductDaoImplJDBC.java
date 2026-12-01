@@ -10,6 +10,7 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
+import model.Amount;
 import model.Product;
 
 public class ProductDaoImplJDBC implements ProductDao {
@@ -80,14 +81,31 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public ArrayList<Product> getInventory() throws SQLException {
-		// TODO RA2-ISSUE-07: executar SELECT ordenat i convertir cada fila en Product amb mapProduct().
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
+		// RA2-ISSUE-07: SELECT ordenat i cada fila convertida en Product amb mapProduct().
+		String sql = "SELECT id, name, wholesaler_price, available, stock FROM products ORDER BY id";
+		ArrayList<Product> inventory = new ArrayList<>();
+		try (Statement statement = requireConnection().createStatement();
+				ResultSet resultSet = statement.executeQuery(sql)) {
+			while (resultSet.next()) {
+				inventory.add(mapProduct(resultSet));
+			}
+		}
+		return inventory;
 	}
 
 	@Override
 	public Product findProductByName(String name) throws SQLException {
-		// TODO RA2-ISSUE-07: buscar per nom amb PreparedStatement i retornar null si no hi ha resultat.
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
+		// RA2-ISSUE-07: cerca per nom amb PreparedStatement; null si no hi ha cap fila.
+		String sql = "SELECT id, name, wholesaler_price, available, stock FROM products WHERE name = ?";
+		try (PreparedStatement preparedStatement = requireConnection().prepareStatement(sql)) {
+			preparedStatement.setString(1, name);
+			try (ResultSet resultSet = preparedStatement.executeQuery()) {
+				if (resultSet.next()) {
+					return mapProduct(resultSet);
+				}
+				return null;
+			}
+		}
 	}
 
 	@Override
@@ -147,8 +165,14 @@ public class ProductDaoImplJDBC implements ProductDao {
 	}
 
 	private Product mapProduct(ResultSet resultSet) throws SQLException {
-		// TODO RA2-ISSUE-07: crear Product amb name, wholesaler_price, available, stock i assignar id.
-		throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
+		// RA2-ISSUE-07: fila actual del ResultSet -> objecte de domini Product.
+		Product product = new Product(
+				resultSet.getString("name"),
+				new Amount(resultSet.getDouble("wholesaler_price")),
+				resultSet.getBoolean("available"),
+				resultSet.getInt("stock"));
+		product.setId(resultSet.getInt("id"));
+		return product;
 	}
 
 	private SQLFeatureNotSupportedException pending(String message) {
