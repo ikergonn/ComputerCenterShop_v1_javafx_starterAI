@@ -55,7 +55,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 ### M3 · Robustesa JDBC
 
 - [x] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
-- [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
+- [x] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
@@ -190,6 +190,38 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[Amb try-with-resources, Java tanca automàticament els recursos en ordre invers quan surt del bloc, encara que hi hagi una excepció. Cap mètode retorna un ResultSet: es converteix a Product dins del DAO amb mapProduct(). La connexió es tanca a ProductJdbcService.close(), que crida l'aplicació JavaFX al mètode stop(), i a la demo dins del finally.]**
 - Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport per revisar els mètodes i detectar el cas de la connexió oberta. Nosaltres hem revisat els canvis i hem comprovat el resultat.]**
 
+### RA2-ISSUE-09 · [Transacció commit/rollback]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Iker]**
+- Problema inicial: **[El mètode registerStockChange() estava incomplet. Calia que el canvi d'estoc i el registre a inventory_history es fessin junts: o les dues coses o cap.]**
+- Decisió aplicada: **[He fet una transacció: guardo l'autoCommit anterior, el desactivo, busco el producte, actualitzo l'estoc, insereixo l'historial i faig commit. Si hi ha qualsevol error faig rollback, i al finally torno a deixar l'autoCommit com estava. He afegit una regla: l'estoc no pot quedar negatiu. Com que es comprova després de l'UPDATE, el rollback és el que desfà el canvi.]**
+- Canvis fets: **[He modificat registerStockChange() de la classe ProductDaoImplJDBC. Les sentències (SELECT, UPDATE, INSERT) van amb PreparedStatement dins de try-with-resources, com a la ISSUE-08. L'acció de l'historial és ENTRADA si les unitats són positives i SORTIDA si són negatives.]**
+- Prova realitzada: **[Cas correcte: RAM 32GB amb +2 unitats passa d'estoc 3 a 5 i apareix el registre "ENTRADA 2" a inventory_history. Cas d'error: RAM 32GB amb -100 unitats dona l'error "quedaria negatiu (-95)" i, després del rollback, l'estoc continua a 5 i l'historial no té cap registre nou. Amb un producte que no existeix també es fa rollback. En tots els casos autoCommit torna a ser true. També ho hem provat des de ComputerCenterShop amb la base de dades real: RAM 32GB +2 → "Transaccio d'estoc confirmada" i l'estoc passa de 3 a 5; RAM 32GB -100 → error "quedaria negatiu (-95)" i l'estoc es queda a 5. La consola d'H2 mostra després un sol registre nou a inventory_history (RAM 32GB ENTRADA 2).]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/9]** · registre dels dos casos:
+
+  ```
+  autoCommit inicial = true
+  [ABANS] RAM 32GB: stock=3 available=true
+     historial: (buit)
+
+  --- CAS CORRECTE: registerStockChange("RAM 32GB", 2) ---
+  OK: commit fet | autoCommit = true
+  [DESPRES DEL CAS CORRECTE] RAM 32GB: stock=5 available=true
+     historial: id=1 RAM 32GB ENTRADA 2
+
+  --- CAS D'ERROR: registerStockChange("RAM 32GB", -100) ---
+  ERROR CONTROLAT: L'estoc de 'RAM 32GB' quedaria negatiu (-95). S'ha desfet la transaccio. | autoCommit = true
+  [DESPRES DEL CAS D'ERROR (rollback)] RAM 32GB: stock=5 available=true
+     historial: id=1 RAM 32GB ENTRADA 2
+
+  --- CAS D'ERROR: producte inexistent ---
+  ERROR CONTROLAT: Producte no trobat: Monitor 4K | autoCommit = true
+  ```
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[Amb setAutoCommit(false) els canvis no es guarden fins que faig commit(). Si alguna part falla, rollback() desfà tot el que s'havia fet dins de la transacció, també l'UPDATE que ja s'havia executat. El finally s'executa sempre, i així la connexió torna a tenir l'autoCommit original per a les altres operacions.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport per implementar la transacció i provar els dos casos. Nosaltres hem revisat el codi i hem comprovat el resultat.]**
+
 ## Proves que hem de poder repetir
 
 
@@ -199,7 +231,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | Operació de modificació | **[completeu]** | **[completeu]** | **[enllaç]** |
 | Consulta de dades | **Base de dades amb SSD 1TB i RAM 32GB; connectar a la UI i inserir Teclat mecanic (ISSUE-07)** | **La taula JavaFX mostra els productes de la BD i, després d'inserir, apareix Teclat mecanic amb id 4. La consola d'H2 mostra les mateixes files.** | **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/7]** |
 | Cas d'error controlat | **SSD 1TB amb un moviment a inventory_history; eliminar-lo des de la UI (ISSUE-06)** | **No s'elimina i es mostra: "No es pot eliminar 'SSD 1TB': te moviments a inventory_history (clau forana product_id)..."** | **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/6#issuecomment-7196718225]** |
-| Operació agrupada o transacció | **[completeu]** | **[completeu]** | **[enllaç]** |
+| Operació agrupada o transacció | **RAM 32GB amb estoc 3; registerStockChange +2 i després -100 (ISSUE-09)** | **+2: estoc 5 i registre ENTRADA a l'historial (commit). -100: error "quedaria negatiu" i rollback, l'estoc continua a 5. autoCommit restaurat.** | **[registre a la ISSUE-09](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/9)** |
 
 ## Decisions i dubtes de l'equip
 

@@ -155,8 +155,65 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public void registerStockChange(String name, int unitsToAdd) throws SQLException {
-		// TODO RA2-ISSUE-09: desactivar autoCommit, actualitzar estoc, inserir historial, commit o rollback.
-		throw pending("RA2-ISSUE-09 pendent: implementa transaccio commit/rollback.");
+		// RA2-ISSUE-09: operacio composta (estoc + historial) dins d'una transaccio.
+		Connection connection = requireConnection();
+		boolean previousAutoCommit = connection.getAutoCommit();
+		try {
+			connection.setAutoCommit(false);
+
+			// 1. Buscar el producte
+			long productId;
+			int currentStock;
+			try (PreparedStatement find = connection.prepareStatement("SELECT id, stock FROM products WHERE name = ?")) {
+				find.setString(1, name);
+				try (ResultSet resultSet = find.executeQuery()) {
+					if (!resultSet.next()) {
+						throw new SQLException("Producte no trobat: " + name);
+					}
+					productId = resultSet.getLong("id");
+					currentStock = resultSet.getInt("stock");
+				}
+			}
+
+			// 2. Actualitzar l'estoc i la disponibilitat
+			int newStock = currentStock + unitsToAdd;
+			try (PreparedStatement update = connection.prepareStatement(
+					"UPDATE products SET stock = ?, available = ? WHERE id = ?")) {
+				update.setInt(1, newStock);
+				update.setBoolean(2, newStock > 0);
+				update.setLong(3, productId);
+				update.executeUpdate();
+			}
+
+			// Regla de negoci: l'estoc no pot quedar negatiu. L'UPDATE ja s'ha fet, el rollback el desfa.
+			if (newStock < 0) {
+				throw new SQLException("L'estoc de '" + name + "' quedaria negatiu (" + newStock
+						+ "). S'ha desfet la transaccio.");
+			}
+
+			// 3. Inserir el registre a inventory_history
+			try (PreparedStatement history = connection.prepareStatement(
+					"INSERT INTO inventory_history(product_id, action, quantity) VALUES (?, ?, ?)")) {
+				history.setLong(1, productId);
+				history.setString(2, unitsToAdd > 0 ? "ENTRADA" : "SORTIDA");
+				history.setInt(3, unitsToAdd);
+				history.executeUpdate();
+			}
+
+			// 4. Tot ha anat be
+			connection.commit();
+		} catch (SQLException e) {
+			// 5. Error: desfer tot el que s'havia fet a la transaccio
+			try {
+				connection.rollback();
+			} catch (SQLException rollbackError) {
+				e.addSuppressed(rollbackError);
+			}
+			throw e;
+		} finally {
+			// 6. Deixar autoCommit com estava
+			connection.setAutoCommit(previousAutoCommit);
+		}
 	}
 
 	@Override
