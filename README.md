@@ -79,7 +79,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/1#issuecomment-7014236235]**
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[He revisat el pom.xml per comprovar que hi havia la dependència H2 i els TODOs de les següents issues.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no entendiem i tambe en algun problema que ens ha surtit al executar eclipse que no te res a veure amb els exercicis.]**### RA2-ISSUE-XX · [títol de l'*issue*]
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no entendiem i tambe en algun problema que ens ha surtit al executar eclipse que no te res a veure amb els exercicis.]**
 
 
 
@@ -121,7 +121,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/4#issuecomment-7140917564]**
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[He utilitzat PreparedStatement per afegir productes a la base de dades i executeUpdate() per retornar les files afectades.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem sobre PreparedStatement]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]**
 
 ### RA2-ISSUE-05 · [Implementar actualitzacio d'estoc]
 
@@ -134,7 +134,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/5#issuecomment-7196371615]**
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[He utilitzat PreparedStatement per actualitzar l'estoc i he fet que el producte estigui disponible quan l'estoc és superior a zero i que deixi d'estar disponible quan és zero.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]**
 
 ### RA2-ISSUE-06· [Implementar eliminacio de productes]
 
@@ -147,7 +147,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/6#issuecomment-7196718225]**
 - *Commit* o *pull request*: **[[21a420f](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/21a420f) · issue 6 cerrada]**
 - Explicació individual: **[He utilitzat PreparedStatement per eliminar un producte pel seu nom i executeUpdate() per retornar les files eliminades. També he gestionat l'error dels productes que tenen historial associat.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem sobre l'eliminació de productes i la gestió dels errors.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]**
 
 ### RA2-ISSUE-07 · [Implementar consulta d'inventari i recorregut de ResultSet]
 
@@ -160,7 +160,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/7]**
 - *Commit* o *pull request*: **[[fdac6f9](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/fdac6f9) · issue 7 cerrada]**
 - Explicació individual: **[He recorregut el ResultSet amb while (resultSet.next()) i per a cada fila he cridat mapProduct(), que llegeix les columnes name, wholesaler_price, available, stock i id i crea el Product. A findProductByName() faig servir if (resultSet.next()) perquè només esperem una fila, i retorno null si no n'hi ha cap.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport: ens ha ajudat amb el codi dels mètodes i a verificar-lo amb una prova. Nosaltres hem revisat i entès cada línia, i hem comprovat el resultat a la nostra aplicació i a la base de dades.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]**
 
 ### RA2-ISSUE-08 · [Tancament de recursos JDBC]
 
@@ -188,7 +188,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
   Cap `ResultSet`, `Statement` ni `Connection` surt del DAO cap al servei, la UI o la demo.
 - *Commit* o *pull request*: **[[8948a01](https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/commit/8948a01) · issue 8 cerrada]**
 - Explicació individual: **[Amb try-with-resources, Java tanca automàticament els recursos en ordre invers quan surt del bloc, encara que hi hagi una excepció. Cap mètode retorna un ResultSet: es converteix a Product dins del DAO amb mapProduct(). La connexió es tanca a ProductJdbcService.close(), que crida l'aplicació JavaFX al mètode stop(), i a la demo dins del finally.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport per revisar els mètodes i detectar el cas de la connexió oberta. Nosaltres hem revisat els canvis i hem comprovat el resultat.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]**
 
 ### RA2-ISSUE-09 · [Transacció commit/rollback]
 
@@ -220,7 +220,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
   ```
 - *Commit* o *pull request*: **[enllaç o identificador]**
 - Explicació individual: **[Amb setAutoCommit(false) els canvis no es guarden fins que faig commit(). Si alguna part falla, rollback() desfà tot el que s'havia fet dins de la transacció, també l'UPDATE que ja s'havia executat. El finally s'executa sempre, i així la connexió torna a tenir l'autoCommit original per a les altres operacions.]**
-- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a suport per implementar la transacció i provar els dos casos. Nosaltres hem revisat el codi i hem comprovat el resultat.]**
+- Ús d'IA, si n'hi ha hagut: **[Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]**
 
 ## Proves que hem de poder repetir
 
