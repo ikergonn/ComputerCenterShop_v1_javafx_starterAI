@@ -18,13 +18,13 @@ El repositori ha de mostrar el procés de treball real de l'equip. No es tracta 
 
 ## Punt de partida
 
-- Repositori *starter* utilitzat: **[URL o nom del repositori]**
-- Gestor de base de dades relacional utilitzat: **[indiqueu-lo]**
-- Connector utilitzat: **[indiqueu-lo]**
-- Entorn de desenvolupament: **[indiqueu-lo]**
-- Comandament o acció que fem servir per comprovar l'execució: **[completeu-lo]**
+- Repositori *starter* utilitzat: **ComputerCenterShop_v1_javafx_starter**
+- Gestor de base de dades relacional utilitzat: **H2**
+- Connector utilitzat: **JDBC H2 2.2.224**
+- Entorn de desenvolupament: **Eclipse, Java 25 i Maven**
+- Comandament o acció que fem servir per comprovar l'execució: **mvn javafx:run**
 
-> No incorporeu ORM, Hibernate, ObjectDB, MongoDB, serveis externs ni persistència principal en fitxers. Aquests elements no formen part de RA2.
+> En aquest projecte utilitzem JDBC amb H2. No utilitzem ORM, Hibernate, ObjectDB, MongoDB, serveis externs ni fitxers com a persistència principal.	
 
 ## Com treballem cada *issue*
 
@@ -50,19 +50,19 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 - [x] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [x] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [x] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
-- [ ] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
+- [x] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustesa JDBC
 
-- [ ] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
-- [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
-- [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
-- [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
+- [x] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
+- [x] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
+- [x] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
+- [x] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
 ### M4 · Documentació i tancament
 
-- [ ] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
-- [ ] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
+- [x] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
+- [x] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
 
 ## Registre de treball
 
@@ -149,8 +149,151 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **[He utilitzat PreparedStatement per eliminar un producte pel seu nom i executeUpdate() per retornar les files eliminades. També he gestionat l'error dels productes que tenen historial associat.]**
 - Ús d'IA, si n'hi ha hagut: **[Hem utilitzat ChatGPT per resoldre dubtes que no enteníem sobre l'eliminació de productes i la gestió dels errors.]**
 
-## Proves que hem de poder repetir
+RA2-ISSUE-07 · [Implementar consulta d'inventari i recorregut de ResultSet]
+Estat: comprovat
+Persona que l'ha iniciat: [Iker]
+Problema inicial: [Els mètodes getInventory(), findProductByName() i mapProduct() estaven incomplets. La taula JavaFX sortia buida i es mostrava l'error "RA2-ISSUE-07 pendent".]
+Decisió aplicada: [He decidit fer un SELECT ordenat per id amb Statement per a l'inventari, un SELECT amb PreparedStatement per a la cerca per nom, i un mètode privat mapProduct() que converteix cada fila en un objecte Product. Així el ResultSet no surt mai de la capa DAO: fora només arriben objectes Product.]
+Canvis fets: [He modificat getInventory(), findProductByName() i mapProduct() de la classe ProductDaoImplJDBC i he importat Amount. Statement, PreparedStatement i ResultSet es tanquen amb try-with-resources.]
+Prova realitzada: [Hem executat el projecte amb mvn clean javafx:run i, en connectar, la taula mostra l'inventari de la base de dades (SSD 1TB i RAM 32GB). Després hem inserit Teclat mecanic des de la UI i la taula s'ha refrescat amb el producte nou (id 4). Hem comprovat amb la consola d'H2 que la taula products té les mateixes files. findProductByName retorna el producte quan existeix i null quan no.]
+Evidència: [#7]
+Commit o pull request: [fdac6f9 · issue 7 cerrada]
+Explicació individual: [He recorregut el ResultSet amb while (resultSet.next()) i per a cada fila he cridat mapProduct(), que llegeix les columnes name, wholesaler_price, available, stock i id i crea el Product. A findProductByName() faig servir if (resultSet.next()) perquè només esperem una fila, i retorno null si no n'hi ha cap.]
+Ús d'IA, si n'hi ha hagut: [Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]
+RA2-ISSUE-08 · [Tancament de recursos JDBC]
+Estat: comprovat
 
+Persona que l'ha iniciat: [Iker]
+
+Problema inicial: [Calia comprovar que tots els mètodes del DAO tanquen les sentències i els ResultSet, i que la connexió es tanca quan acaba el servei.]
+
+Decisió aplicada: [He revisat els mètodes fets de la ISSUE-03 a la ISSUE-07 i tots creen Statement, PreparedStatement i ResultSet dins d'un try-with-resources. He trobat un cas on la connexió es podia quedar oberta: si initSchema() fallava dins del constructor de ProductJdbcService, el servei no es creava i ningú cridava close().]
+
+Canvis fets: [A ProductJdbcService, si initSchema() falla es crida disconnect() abans de llançar l'error. A disconnect() he afegit un finally que deixa conn a null, així es pot cridar dues vegades sense problemes. registerStockChange (ISSUE-09) i evaluateStockAlertWithProcedure (ISSUE-10) encara no estan fets: s'hauran de fer amb el mateix patró.]
+
+Prova realitzada: [Hem provat el cicle de vida del servei: després de close() el DAO ja no té connexió, cridar disconnect() dues vegades no dona error i, si initSchema() falla, la connexió es tanca igualment. També hem comprovat que en tancar la finestra de ComputerCenterShop la base de dades H2 queda alliberada i la podem obrir des de la consola.]
+
+Evidència: [#8] · nota de revisió:
+
+Issue	Mètode	Recursos	Patró de tancament
+03	initSchema()	Statement + ResultSet (COUNT)	try-with-resources niats
+04	insertProduct()	PreparedStatement	try-with-resources
+05	updateStock()	PreparedStatement	try-with-resources
+06	deleteProduct()	PreparedStatement	try-with-resources
+07	getInventory()	Statement + ResultSet	un sol try-with-resources amb els dos
+07	findProductByName()	PreparedStatement + ResultSet	try-with-resources niats
+07	mapProduct()	rep el ResultSet, no el crea	el tanca qui el crida
+08	disconnect()	Connection	close() + finally amb conn = null
+—	ProductJdbcService	connexió del DAO	close() des de stop() de JavaFX; disconnect() si falla el constructor
+09 i 10	registerStockChange(), evaluateStockAlertWithProcedure()	encara no fets	s'hauran de fer amb el mateix patró
+Cap ResultSet, Statement ni Connection surt del DAO cap al servei, la UI o la demo.
+
+Commit o pull request: [8948a01 · issue 8 cerrada]
+
+Explicació individual: [Amb try-with-resources, Java tanca automàticament els recursos en ordre invers quan surt del bloc, encara que hi hagi una excepció. Cap mètode retorna un ResultSet: es converteix a Product dins del DAO amb mapProduct(). La connexió es tanca a ProductJdbcService.close(), que crida l'aplicació JavaFX al mètode stop(), i a la demo dins del finally.]
+
+Ús d'IA, si n'hi ha hagut: [Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]
+
+RA2-ISSUE-09 · [Transacció commit/rollback]
+Estat: comprovat
+
+Persona que l'ha iniciat: [Iker]
+
+Problema inicial: [El mètode registerStockChange() estava incomplet. Calia que el canvi d'estoc i el registre a inventory_history es fessin junts: o les dues coses o cap.]
+
+Decisió aplicada: [He fet una transacció: guardo l'autoCommit anterior, el desactivo, busco el producte, actualitzo l'estoc, insereixo l'historial i faig commit. Si hi ha qualsevol error faig rollback, i al finally torno a deixar l'autoCommit com estava. He afegit una regla: l'estoc no pot quedar negatiu. Com que es comprova després de l'UPDATE, el rollback és el que desfà el canvi.]
+
+Canvis fets: [He modificat registerStockChange() de la classe ProductDaoImplJDBC. Les sentències (SELECT, UPDATE, INSERT) van amb PreparedStatement dins de try-with-resources, com a la ISSUE-08. L'acció de l'historial és ENTRADA si les unitats són positives i SORTIDA si són negatives.]
+
+Prova realitzada: [Cas correcte: RAM 32GB amb +2 unitats passa d'estoc 3 a 5 i apareix el registre "ENTRADA 2" a inventory_history. Cas d'error: RAM 32GB amb -100 unitats dona l'error "quedaria negatiu (-95)" i, després del rollback, l'estoc continua a 5 i l'historial no té cap registre nou. Amb un producte que no existeix també es fa rollback. En tots els casos autoCommit torna a ser true. També ho hem provat des de ComputerCenterShop amb la base de dades real: RAM 32GB +2 → "Transaccio d'estoc confirmada" i l'estoc passa de 3 a 5; RAM 32GB -100 → error "quedaria negatiu (-95)" i l'estoc es queda a 5. La consola d'H2 mostra després un sol registre nou a inventory_history (RAM 32GB ENTRADA 2).]
+
+Evidència: [#9] · registre dels dos casos:
+
+autoCommit inicial = true
+[ABANS] RAM 32GB: stock=3 available=true
+   historial: (buit)
+
+--- CAS CORRECTE: registerStockChange("RAM 32GB", 2) ---
+OK: commit fet | autoCommit = true
+[DESPRES DEL CAS CORRECTE] RAM 32GB: stock=5 available=true
+   historial: id=1 RAM 32GB ENTRADA 2
+
+--- CAS D'ERROR: registerStockChange("RAM 32GB", -100) ---
+ERROR CONTROLAT: L'estoc de 'RAM 32GB' quedaria negatiu (-95). S'ha desfet la transaccio. | autoCommit = true
+[DESPRES DEL CAS D'ERROR (rollback)] RAM 32GB: stock=5 available=true
+   historial: id=1 RAM 32GB ENTRADA 2
+
+--- CAS D'ERROR: producte inexistent ---
+ERROR CONTROLAT: Producte no trobat: Monitor 4K | autoCommit = true
+Commit o pull request: [enllaç o identificador]
+
+Explicació individual: [Amb setAutoCommit(false) els canvis no es guarden fins que faig commit(). Si alguna part falla, rollback() desfà tot el que s'havia fet dins de la transacció, també l'UPDATE que ja s'havia executat. El finally s'executa sempre, i així la connexió torna a tenir l'autoCommit original per a les altres operacions.]
+
+Ús d'IA, si n'hi ha hagut: [Hem utilitzat Claude Code com a ajuda per fer el codi i entendre'l.]
+
+### RA2-ISSUE-10 · [títol de l'*issue*]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Andy]**
+- Problema inicial: **[Faltava implementar la crida al procediment d'alerta d'estoc.]**
+- Decisió aplicada: **[He utilitzat CallableStatement per cridar la funció STOCK_ALERT_LIMIT.]**
+- Canvis fets: **[He completat el mètode evaluateStockAlertWithProcedure().]**
+- Prova realitzada: **[He provat la RAM 32GB amb 3 unitats i l'aplicació mostra una alerta d'estoc.]**
+- Evidència: **[https://github.com/ikergonn/ComputerCenterShop_v1_javafx_starterAI/issues/14]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He utilitzat CallableStatement per comprovar si l'estoc és inferior a 5 unitats.]**
+- Ús d'IA, si n'hi ha hagut: **[Nomes per respondre dubtes que no entendiem]**
+
+### RA2-ISSUE-11 · [Errors de connexió i operacions]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Andy]**
+- Problema inicial: **[Els missatges d'error eren poc clars.]**
+- Decisió aplicada: **[He decidit diferenciar els tipus d'errors.]**
+- Canvis fets: **[He modificat el mètode showError() de ShopController.]**
+- Prova realitzada: **[He provat una URL incorrecta i he posat text al camp del preu. L'aplicació mostra els errors sense tancar-se.]**
+- Evidència: **[enllaç de la issue]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He diferenciat els errors SQL, de dades i d'operacions. També he revisat que la connexió es tanca correctament.]**
+- Ús d'IA, si n'hi ha hagut: **[He utilitzat ChatGPT per resoldre dubtes sobre els errors.]**
+
+### RA2-ISSUE-12 · [Documentar l'execució i la configuració]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Andy]**
+- Problema inicial: **[Faltava completar el README.]**
+- Decisió aplicada: **[He decidit afegir la informació que faltava.]**
+- Canvis fets: **[He actualitzat el README amb les issues fetes, els passos d'execució i els límits del projecte.]**
+- Prova realitzada: **[He comprovat que el projecte funciona amb Maven.]**
+- Evidència: **[enllaç de la issue]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He explicat com executar el projecte i quines eines he utilitzat.]**
+- Ús d'IA, si n'hi ha hagut: **[He utilitzat ChatGPT per resoldre dubtes que no entenia.]**
+
+### RA2-ISSUE-13 · [Preparar lliurament de pràctica integradora]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Andy]**
+- Problema inicial: **[Faltava revisar el projecte abans del lliurament.]**
+- Decisió aplicada: **[He decidit revisar el codi i comprovar el funcionament.]**
+- Canvis fets: **[He eliminat els comentaris TODO que ja estaven resolts.]**
+- Prova realitzada: **[He comprovat la connexió, la inserció d'un producte i l'actualització de l'estoc.]**
+- Evidència: **[enllaç de la issue]**
+- *Commit* o *pull request*: **[enllaç o identificador]**
+- Explicació individual: **[He revisat els TODOs i he explicat les eines JDBC utilitzades al projecte.]**
+- Ús d'IA, si n'hi ha hagut: **[He utilitzat ChatGPT per resoldre dubtes que no entenia.]**
+
+
+
+## Proves que hem de poder repetir
+ ### Execució de l'aplicació JavaFX
+
+1. Obrir el projecte amb Eclipse.
+2. Executar el projecte amb Maven i el goal `javafx:run`.
+3. Prémer el botó Connectar.
+4. Comprovar que es carreguen els productes de la base de dades H2.
+
+La connexió es fa amb JDBC i una base de dades H2 local.
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
 | --- | --- | --- | --- |

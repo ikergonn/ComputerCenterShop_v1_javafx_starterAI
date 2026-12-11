@@ -175,6 +175,13 @@ public class ShopController {
 	}
 
 	private void showError(Exception e) {
-		statusLabel.setText("Error: " + e.getMessage());
+	    if (e instanceof java.sql.SQLException) {
+	        statusLabel.setText("Error SQL: " + e.getMessage());
+	    } else if (e instanceof IllegalArgumentException) {
+	        statusLabel.setText("Error de dades: " + e.getMessage());
+	    } else {
+	        statusLabel.setText("Error d'operacio: " + e.getMessage());
+	    }
+	    e.printStackTrace();
 	}
 }
